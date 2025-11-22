@@ -1,0 +1,31 @@
+<?php
+
+namespace conn;
+
+use PDO;
+use PDOException;
+
+class connect_db
+{
+    private $host = "localhost";
+    private $dbname = "IF_24416255201023";
+    private $username = "root";
+    private $password = "";
+    private $conn;
+
+    public function connect()
+    {
+        try {
+            $this->conn = new PDO(
+                "mysql:host={$this->host};dbname={$this->dbname}",
+                $this->username,
+                $this->password
+            );
+            $this->conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+
+            return $this->conn;
+        } catch (PDOException $e) {
+            die("Koneksi gagal: " . $e->getMessage());
+        }
+    }
+}
